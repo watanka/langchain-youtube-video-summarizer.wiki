@@ -1,5 +1,13 @@
 # Langchain-Youtube-video-Summarizer
 ## 개요
+[유튜브 보는 것도 지겹다! - 유튜브 영상 요약 인공지능 만들어볼까요?](https://www.youtube.com/watch?v=g77Ob5_hPKE) 본 후, 이를 API로 서빙해봐야겠다라는 생각이 들었습니다. 주피터 노트북도 간편하고 좋지만, **모든 기술은 실제 서비스로 적용되어야 가치가 발생**할 테니까요. 
+대략적인 구조는 다음과 같습니다.
+<img width="915" alt="스크린샷 2023-11-02 오전 11 38 30" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/77d01ea0-5f7d-4644-84b3-88392d825ab7">
+
+1. youtube url 링크를 입력하면, url 링크로부터 동영상을 mp3 파일로 다운로드 받습니다. 
+2. mp3 파일은 OpenAI의 Whisper 모델의 인풋값으로 들어가서 txt파일로 변환(transcribe)됩니다. (음성 -> 텍스트)
+3. 텍스트 파일은 다시 langchain의 summary_chain 중 [MapReduce](https://python.langchain.com/docs/modules/chains/document/map_reduce) 기능을 사용해 텍스트 파일을 요약합니다. (MapReduce에 대한 내용은 아래에서 좀 더 자세히 다루도록 하겠습니다.)
+어떻게 하면 효율적이고, 안정적으로 랭체인 모델을 서빙할 수 있을지 고민하면서 프로젝트를 진행했습니다.
 
 ## 사용방법
 
