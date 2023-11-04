@@ -2,7 +2,8 @@
 ## 개요
 [유튜브 보는 것도 지겹다! - 유튜브 영상 요약 인공지능 만들어볼까요?](https://www.youtube.com/watch?v=g77Ob5_hPKE) 본 후, 이를 API로 서빙해봐야겠다라는 생각이 들었습니다. 주피터 노트북도 간편하고 좋지만, **모든 기술은 실제 서비스로 적용되어야 가치가 발생**할 테니까요. 
 대략적인 구조는 다음과 같습니다.
-<img width="915" alt="스크린샷 2023-11-02 오전 11 38 30" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/77d01ea0-5f7d-4644-84b3-88392d825ab7">
+<img width="1200" alt="스크린샷 2023-11-04 오후 5 17 51" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/103009d1-05a1-4cbb-8a4c-48fd43bca04e">
+
 
 1. youtube url 링크를 입력하면, url 링크로부터 동영상을 mp3 파일로 다운로드 받습니다. 
 2. mp3 파일은 OpenAI의 Whisper 모델의 인풋값으로 들어가서 txt파일로 변환(transcribe)됩니다. (음성 -> 텍스트)
@@ -12,6 +13,8 @@
 ## 사용방법
 
 ## 프로젝트 진행과정
+<img width="1654" alt="스크린샷 2023-11-04 오후 5 27 55" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/62bb846f-8f60-4639-b8c1-e6feb99028f2">
+
 ### 사용자 경험을 개선하기 위한 설계
 처음 설계했을 때는 프록시 서버를 앞에 두고, 동영상의 대사를 읽어오는 transcriber 서버와 transcription을 랭체인을 통해 요약하는 summarizer 서버로 요청을 전달하는 형식이였습니다. 하지만, 각각 서버로의 요청이 생각보다 오래 걸리는 경우, 사용자 경험의 퀄리티가 떨어질 것을 우려해 설계를 바꾸었습니다. 프록시 서버로부터 요청이 들어오면, 우선적으로 요청을 작업큐에 등록하고, 우선 등록했다는 응답을 전해주는 방식으로 교체했습니다. 이를 위해서, 작업큐로 사용할 레디스 서버를 두었고, 레디스 서버를 계속 모니터링하고, 작업큐가 발견될 시, transcriber와 summarizer 서버에 요청을 전달하는 backend 서버를 추가적으로 두었습니다. 설계 자체는 조금 더 복잡해졌지만, 사용자 입장에서 보았을 때는 더 안정적이고, 나은 사용자 경험을 갖을 수 있도록 구성했습니다.
 
