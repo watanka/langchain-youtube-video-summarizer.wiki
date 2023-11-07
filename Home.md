@@ -34,6 +34,13 @@ ML 모델에서의 테스트 코드는 어떤 형식일까요?
 <img width="1654" alt="스크린샷 2023-11-04 오후 5 27 55" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/62bb846f-8f60-4639-b8c1-e6feb99028f2">
 처음 설계했을 때는 프록시 서버를 앞에 두고, 동영상의 대사를 읽어오는 transcriber 서버와 transcription을 랭체인을 통해 요약하는 summarizer 서버로 요청을 전달하는 형식이였습니다. 하지만, 각각 서버로의 요청이 생각보다 오래 걸리는 경우, 사용자 경험의 퀄리티가 떨어질 것을 우려해 설계를 바꾸었습니다. 프록시 서버로부터 요청이 들어오면, 우선적으로 요청을 작업큐에 등록하고, 우선 등록했다는 응답을 전해주는 방식으로 교체했습니다. 이를 위해서, 작업큐로 사용할 레디스 서버를 두었고, 레디스 서버를 계속 모니터링하고, 작업큐가 발견될 시, transcriber와 summarizer 서버에 요청을 전달하는 backend 서버를 추가적으로 두었습니다. 설계 자체는 조금 더 복잡해졌지만, 사용자 입장에서 보았을 때는 더 안정적이고, 나은 사용자 경험을 갖을 수 있도록 구성했습니다.
 
-개선을 위한 로그 수집 컴포넌트와 A/B 테스트
+개선을 위한 로그 수집
+<img width="534" alt="image" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/e4ce545c-bbb9-4abd-8b94-d610abc70388">
+
+
+
+A/B 테스트
+
+
 비용 절감과 속도 개선을 위한 노력
 langchain openai의 성능은 우수하나, 비용적인 부분이 만만치 않았습니다. 이를 해소하기 위해, langchain의 엔진을 로컬에서 돌아갈만큼 메모리 비용이 작은 Llama-cpp로 대체했습니다.
