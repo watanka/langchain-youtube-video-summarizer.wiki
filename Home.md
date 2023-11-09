@@ -43,4 +43,12 @@ A/B 테스트
 
 
 비용 절감과 속도 개선을 위한 노력
+
+초기 단계에서는 속도가 가장 큰 이슈였습니다.
+1분짜리 영상을 요약하는데, 걸리는 추론 속도가 1분 이상이 걸리는 경우가 허다했습니다.
+
+우선 만들어놓은 로그로 각각에 걸리는 시간들을 수집했습니다.
+
+<img width="257" alt="image" src="https://github.com/watanka/langchain-youtube-video-summarizer/assets/38347743/335ad38b-2570-4b40-982d-da450e330448">
+
 langchain openai의 성능은 우수하나, 비용적인 부분이 만만치 않았습니다. 이를 해소하기 위해, langchain의 엔진을 로컬에서 돌아갈만큼 메모리 비용이 작은 Llama-cpp로 대체했습니다.
